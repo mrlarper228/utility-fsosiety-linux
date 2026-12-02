@@ -1,0 +1,3 @@
+# Core dependencies for Linux (works with either pygame-ce or distro python-pygame)
+dnspython>=2.4.0
+requests>=2.31.0
