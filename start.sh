@@ -23,18 +23,21 @@ if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -z "${SDL_VIDEODRIVER:-}" ]; then
 fi
 
 if [ ! -x ".venv/bin/python" ]; then
-    echo "[1/3] Creating .venv (--system-site-packages)..."
-    python3 -m venv --system-site-packages .venv
+    echo "[1/4] Creating virtual environment .venv..."
+    python3 -m venv --system-site-packages .venv || python3 -m venv .venv
 fi
 
-echo "[2/3] Installing dependencies..."
+echo "[2/4] Upgrading pip, setuptools, wheel..."
 .venv/bin/python -m pip install --upgrade pip setuptools wheel >/dev/null 2>&1 || true
-.venv/bin/python -m pip install -r requirements.txt
+
+echo "[3/4] Installing all dependencies from requirements.txt..."
+.venv/bin/python -m pip install -r requirements.txt || .venv/bin/python -m pip install --break-system-packages -r requirements.txt
 
 if ! .venv/bin/python -c "import pygame" >/dev/null 2>&1; then
-    .venv/bin/python -m pip install pygame-ce || .venv/bin/python -m pip install pygame
+    echo "[*] Installing pygame-ce..."
+    .venv/bin/python -m pip install pygame-ce || .venv/bin/python -m pip install --break-system-packages pygame-ce || .venv/bin/python -m pip install pygame || true
 fi
 
-echo "[3/3] Launching fsosiety mod by mr.larper..."
+echo "[4/4] Launching fsosiety mod by mr.larper..."
 export PYTHONPATH="$SCRIPT_DIR${PYTHONPATH:+:$PYTHONPATH}"
 exec .venv/bin/python "$SCRIPT_DIR/main.py"

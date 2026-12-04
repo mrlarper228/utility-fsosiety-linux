@@ -13,8 +13,6 @@ fsosiety mod by mr.larper — Linux Edition (Исправленная сборк
      sudo zypper install -y python3 python3-pip python3-pygame libSDL2_ttf-2_0-0
 
 2. Запуск программы в терминале:
-   cd fsosiety_mod_by_mr_larper_LINUX
-   chmod +x start.sh build_linux.sh
    ./start.sh
 
 3. Сборка автономного бинарного файла под Linux:
