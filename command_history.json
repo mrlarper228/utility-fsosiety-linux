@@ -1,4 +1,8 @@
-[
-  "127.0.0.1 --confirm",
-  "example.com"
-]
+{
+  "Sherlock Username Search": [
+    "sherlock_user"
+  ],
+  "Nmap Audit": [
+    "127.0.0.1 --confirm"
+  ]
+}

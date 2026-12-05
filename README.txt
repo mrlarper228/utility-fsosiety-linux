@@ -1,4 +1,4 @@
-fsosiety mod by mr.larper — Linux Edition (Исправленная сборка)
+fsosiety mod by mr.larper — Linux Edition
 ==========================================================================
 
 1. Подготовка системы и зависимости по дистрибутивам Linux:
@@ -17,7 +17,7 @@ fsosiety mod by mr.larper — Linux Edition (Исправленная сборк
 
 3. Сборка автономного бинарного файла под Linux:
    ./build_linux.sh
-   Готовый бинарник появится в текущей папке: ./utility-fsosiety-linux
+   Готовый бинарник появится в текущей папке: ./fsosiety_mod_by_mr_larper_linux
 
 4. Где брать API-ключи и как их настраивать:
    Откройте файл api_keys.json (или задайте переменные окружения) и вставьте ваши ключи:
